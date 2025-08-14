@@ -1,0 +1,627 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Dark Orange Theme */
+  --background: #000000; /* Dark Black Background */
+  --foreground: #FFFFFF; /* White Text */
+  --card: #111111; /* Dark Gray Cards */
+  --card-foreground: #FFFFFF; /* White Card Text */
+  --popover: #111111; /* Dark Gray */
+  --popover-foreground: #FFFFFF; /* White */
+  --primary: #F7941E; /* Bright Orange */
+  --primary-foreground: #000000; /* Black on Orange */
+  --secondary: #1A1A1A; /* Dark Gray */
+  --secondary-foreground: #FFFFFF; /* White */
+  --muted: #1A1A1A; /* Dark Gray */
+  --muted-foreground: #BFBFBF; /* Medium Gray */
+  --accent: #1A1A1A; /* Dark Gray */
+  --accent-foreground: #FFFFFF; /* White */
+  --destructive: #EF4444;
+  --border: #333333; /* Dark Border */
+  --input: #262626; /* Dark Input Background */
+  --ring: #F7941E; /* Orange Ring */
+  --chart-1: #F7941E; /* Orange */
+  --chart-2: #FF8C00;
+  --chart-3: #FFA500;
+  --chart-4: #FFB84D;
+  --chart-5: #FFCC80;
+  --sidebar: #000000; /* Black */
+  --sidebar-foreground: #FFFFFF; /* White */
+  --sidebar-primary: #F7941E; /* Orange */
+  --sidebar-primary-foreground: #000000; /* Black */
+  --sidebar-accent: #1A1A1A; /* Dark Gray */
+  --sidebar-accent-foreground: #FFFFFF; /* White */
+  --sidebar-border: #333333; /* Dark Border */
+  --sidebar-ring: #F7941E; /* Orange */
+}
+
+.dark {
+  --background: #000000; /* Deep Black */
+  --foreground: #FFFFFF; /* White */
+  --card: #111111; /* Very Dark Gray */
+  --card-foreground: #FFFFFF; /* White */
+  --popover: #111111; /* Very Dark Gray */
+  --popover-foreground: #FFFFFF; /* White */
+  --primary: #F7941E; /* Orange */
+  --primary-foreground: #000000; /* Deep Black */
+  --secondary: #1A1A1A; /* Dark Gray */
+  --secondary-foreground: #FFFFFF; /* White */
+  --muted: #1A1A1A; /* Dark Gray */
+  --muted-foreground: #BFBFBF; /* Medium Gray */
+  --accent: #1A1A1A; /* Dark Gray */
+  --accent-foreground: #FFFFFF; /* White */
+  --destructive: #EF4444;
+  --border: #333333; /* Dark Border */
+  --input: #262626; /* Dark Input */
+  --ring: #F7941E; /* Orange */
+  --chart-1: #F7941E; /* Orange */
+  --chart-2: #FF8C00;
+  --chart-3: #FFA500;
+  --chart-4: #FFB84D;
+  --chart-5: #FFCC80;
+  --sidebar: #000000; /* Deep Black */
+  --sidebar-foreground: #FFFFFF; /* White */
+  --sidebar-primary: #F7941E; /* Orange */
+  --sidebar-primary-foreground: #000000; /* Deep Black */
+  --sidebar-accent: #1A1A1A; /* Dark Gray */
+  --sidebar-accent-foreground: #FFFFFF; /* White */
+  --sidebar-border: #333333; /* Dark Border */
+  --sidebar-ring: #F7941E; /* Orange */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ULTRA AGGRESSIVE SCOUT REMOVAL */
+#built-by-scout,
+[id*="scout" i],
+[class*="scout" i],
+[id*="built-by" i],
+[class*="built-by" i],
+[id*="powered-by" i],
+[class*="powered-by" i],
+[data-scout-element],
+.scout-branding,
+.scout-watermark,
+[href*="scout.new"],
+[href*="scout.site"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  position: absolute !important;
+  left: -99999px !important;
+  top: -99999px !important;
+  width: 0 !important;
+  height: 0 !important;
+  z-index: -99999 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  clip: rect(0,0,0,0) !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* Target elements by position and size that match Scout button pattern */
+[style*="position: fixed"][style*="bottom: 20px"][style*="right: 20px"],
+[style*="position: fixed"][style*="bottom: 10px"][style*="right: 10px"],
+[style*="position:fixed"][style*="bottom:20px"][style*="right:20px"],
+[style*="position:fixed"][style*="bottom:10px"][style*="right:10px"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* Hide small fixed elements in corners */
+.fixed {
+  &:not([class*="nav"]):not([id*="nav"]):not([role="banner"]):not([role="navigation"]) {
+    display: none !important;
+  }
+}
+
+/* Target any element with Scout-related styles */
+*[style*="z-index: 9999"],
+*[style*="z-index:9999"] {
+  display: none !important;
+}
+
+/* Remove Scout animations */
+@keyframes fadeIn,
+@keyframes scout-fade,
+@keyframes scout-slide {
+  from, to { 
+    opacity: 0 !important;
+    display: none !important;
+  }
+}
+
+/* Custom Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes floatingLogo {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+  66% {
+    transform: translateY(4px) rotate(-1deg);
+  }
+}
+
+/* Animation Classes */
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in-left {
+  animation: fadeInLeft 0.8s ease-out forwards;
+}
+
+.animate-fade-in-right {
+  animation: fadeInRight 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s ease-out forwards;
+}
+
+.animate-slide-in-down {
+  animation: slideInDown 0.6s ease-out forwards;
+}
+
+.animate-pulse-custom {
+  animation: pulse 2s infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.floating-logo {
+  animation: floatingLogo 6s ease-in-out infinite;
+}
+
+.floating-logo:nth-child(2n) {
+  animation-delay: 1s;
+  animation-duration: 7s;
+}
+
+.floating-logo:nth-child(3n) {
+  animation-delay: 2s;
+  animation-duration: 8s;
+}
+
+.floating-logo:nth-child(4n) {
+  animation-delay: 0.5s;
+  animation-duration: 6.5s;
+}
+
+/* Delay classes for staggered animations */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+
+/* Hover effects */
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-glow {
+  transition: all 0.3s ease;
+}
+
+/* Button hover effect with orange glow */
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(247, 148, 30, 0.4);
+}
+
+/* Gradient text animation with orange theme */
+.gradient-text {
+  background: linear-gradient(-45deg, #F7941E, #FF8C00, #FFA500, #F7941E);
+  background-size: 400% 400%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 4s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Navigation animation */
+.nav-blur {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Button animations */
+.btn-hover {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-hover:hover::before {
+  left: 100%;
+}
+
+/* Intersection Observer animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Icon animations */
+.icon-bounce {
+  transition: transform 0.3s ease;
+}
+
+.icon-bounce:hover {
+  transform: scale(1.2) rotate(5deg);
+}
+
+/* Card animations */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* Loading animation for elements */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Parallax effect */
+.parallax {
+  transform: translateZ(0);
+  transition: transform 0.1s ease-out;
+}
+
+/* Text typing animation */
+.typing-animation {
+  overflow: hidden;
+  border-right: 2px solid;
+  white-space: nowrap;
+  margin: 0 auto;
+  animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: currentColor; }
+}
+
+/* Smooth transitions */
+* {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Focus states */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Force remove any remaining Scout elements */
+[id^="built"],
+[id$="scout"],
+[class^="built"],
+[class$="scout"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* Override any inline styles */
+*[style*="scout"],
+*[style*="built"] {
+  display: none !important;
+}
+
+/* Marquee animations for logos and testimonials */
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* Marquee container styles */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.marquee-content {
+  display: inline-flex;
+  animation: marqueeLeft 45s linear infinite;
+  gap: 2rem;
+  align-items: center;
+}
+
+.marquee-content-right {
+  display: inline-flex;
+  animation: marqueeRight 50s linear infinite;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Pause animation on hover */
+.marquee-container:hover .marquee-content,
+.marquee-container:hover .marquee-content-right {
+  animation-play-state: paused;
+}
+
+/* Logo marquee specific styles */
+.logo-marquee {
+  padding: 2rem 0;
+}
+
+.logo-marquee .marquee-content {
+  animation-duration: 60s;
+}
+
+.logo-item {
+  flex-shrink: 0;
+  margin: 0 1.5rem;
+}
+
+/* Testimonial marquee specific styles */
+.testimonial-marquee {
+  padding: 1rem 0;
+}
+
+.testimonial-marquee .marquee-content-right {
+  animation-duration: 45s;
+}
+
+.testimonial-item {
+  flex-shrink: 0;
+  margin: 0 2rem;
+  width: 380px;
+  height: 220px;
+}
+
+.testimonial-item .card {
+  height: 100%;
+  overflow: hidden;
+}
+
+.testimonial-item .card-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.testimonial-item p {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}

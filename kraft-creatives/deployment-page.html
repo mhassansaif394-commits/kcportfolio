@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script type="text/javascript">
+  // This is a CodeSandbox injection script that's used to
+  // add navigation and inspector functionality to the preview
+  (function () {
+    // 1) Get the <script> tag that's currently running:
+    var me = document.currentScript;
+
+    // 2) Create the blocking‐style <script> to load:
+    var script = document.createElement("script");
+    script.src = "https://codesandbox.io/p/preview-protocol.js";
+
+    // By default a dynamically‐inserted <script> is async=true.
+    // Turn async off to make it behave like a normal blocking <script>:
+    script.async = false;
+    // (Do NOT set defer.)
+
+    // 3) Insert it immediately after the current <script>:
+    me.parentNode.insertBefore(script, me);
+  })();
+
+  const isIFramePreview = window.top !== window.self;
+
+  // Only run this script in editor context
+  if (isIFramePreview) {
+    // This script is used to enable Chrome DevTools functionality
+    (function () {
+      var script = document.createElement("script");
+      script.src =
+        "https://codesandbox.io/p/chrome-devtool/protocol/index.js";
+
+      script.onload = () => {
+        const devtoolProtocol = window.chobitsu;
+        if (devtoolProtocol) {
+          window.addEventListener("message", (event) => {
+            const { type, data } = event.data;
+
+            if (type === "FROM_DEVTOOL") {
+              devtoolProtocol.sendRawMessage(data);
+            }
+          });
+
+          devtoolProtocol.setOnMessage((data) => {
+            if (data.includes('"id":"tmp')) {
+              return;
+            }
+
+            window.parent.postMessage({ type: "TO_DEVTOOL", data }, "*");
+          });
+
+          devtoolProtocol.sendRawMessage(
+            `{"id":5,"method":"Runtime.enable","params":{}}`
+          );
+        }        
+      }
+
+      (document.head || document.documentElement).prepend(script);
+    })();
+  }
+
+  if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined") {
+    let nextID = 0;
+    let hook = (__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
+      renderers: new Map(),
+      supportsFiber: true,
+      inject: (renderer) => {
+        const id = nextID++;
+        hook.renderers.set(id, renderer);
+        return id;
+      },
+      onScheduleFiberRoot() {},
+      onCommitFiberRoot() {},
+      onCommitFiberUnmount() {},
+    });
+  }
+
+  document.currentScript.remove();
+</script>
+    <title>Kraft Creatives - Website Ready for Deployment</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        .download-section { background: #f0f0f0; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .preview-info { background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        a { color: #1976d2; text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+        .deployment-steps { background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>🚀 Kraft Creatives Website - Ready for Deployment!</h1>
+    
+    <div class="preview-info">
+        <h2>📱 Your Professional Portfolio Website</h2>
+        <p><strong>Kraft Creatives - Brand Experience Agency</strong></p>
+        <p>✅ Production build complete - 364 KB optimized package<br/>
+        ✅ Modern React + TypeScript + Tailwind CSS<br/>
+        ✅ Fully responsive design<br/>
+        ✅ 18+ client logos and testimonials<br/>
+        ✅ Professional contact form<br/>
+        ✅ SEO optimized</p>
+    </div>
+
+    <div class="download-section">
+        <h2>📦 Download Deployment Package</h2>
+        <p>Download the complete website package ready for deployment:</p>
+        <p><a href="kraft-creatives-website.zip" download>📥 Download kraft-creatives-website.zip (364 KB)</a></p>
+    </div>
+
+    <div class="deployment-steps">
+        <h2>🌐 Deploy Your Website (Choose One)</h2>
+        
+        <h3>Option 1: Vercel (Recommended)</h3>
+        <ol>
+            <li>Go to <a href="https://vercel.com/new" target="_blank">vercel.com/new</a></li>
+            <li>Click "Deploy without Git"</li>
+            <li>Upload the downloaded zip file</li>
+            <li>Click "Deploy" - Done!</li>
+        </ol>
+
+        <h3>Option 2: Netlify (Drag & Drop)</h3>
+        <ol>
+            <li>Go to <a href="https://netlify.com/drop" target="_blank">netlify.com/drop</a></li>
+            <li>Extract the zip file</li>
+            <li>Drag the "dist" folder to the page</li>
+            <li>Instant deployment!</li>
+        </ol>
+
+        <h3>Option 3: GitHub Pages</h3>
+        <ol>
+            <li>Create new GitHub repository</li>
+            <li>Upload contents of dist folder</li>
+            <li>Enable GitHub Pages in settings</li>
+            <li>Your site will be at: username.github.io/repo-name</li>
+        </ol>
+    </div>
+
+    <div class="preview-info">
+        <h2>📞 Website Contact Information</h2>
+        <p><strong>Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0b62656d644b60796a6d7f68796e6a7f627d6e7825686466">[email&#160;protected]</a><br/>
+        <strong>Phone:</strong> 0316 1119722<br/>
+        <strong>Address:</strong> A-7 Dashtiyar Centre, Main University Road, Gulshan-e-Iqbal Block 13-A, Karachi</p>
+    </div>
+
+    <hr/>
+    <p><em>Your website is ready to go live! Choose any deployment option above to get your professional URL.</em></p>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>
